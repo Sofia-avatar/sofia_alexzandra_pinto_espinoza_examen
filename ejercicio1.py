@@ -1,4 +1,3 @@
-
 def leer_opcion():
 
     opcionValida = False
@@ -6,9 +5,9 @@ def leer_opcion():
 
     while opcionValida == False:
 
-        print("\n========== MENÚ PRINCIPAL ==========")
-        print("1. Unidades por categoría")
-        print("2. Búsqueda de herramientas por rango de precio")
+        print("\n========== MENU PRINCIPAL ==========")
+        print("1. Unidades por categoria")
+        print("2. Busqueda de herramientas por rango de precio")
         print("3. Actualizar precio de herramienta")
         print("4. Agregar herramienta")
         print("5. Eliminar herramienta")
@@ -16,15 +15,15 @@ def leer_opcion():
         print("=====================================")
 
         try:
-            opcion = int(input("Ingrese opción: "))
+            opcion = int(input("Ingrese opcion: "))
 
             if opcion >= 1 and opcion <= 6:
                 opcionValida = True
             else:
-                print("Debe seleccionar una opción válida")
+                print("Debe seleccionar una opcion valida")
 
         except ValueError:
-            print("Debe seleccionar una opción válida")
+            print("Debe seleccionar una opcion valida")
 
     return opcion
 
@@ -229,7 +228,7 @@ while programaActivo == True:
 
     if opcion == 1:
 
-        categoria = input("\nIngrese categoría a consultar: ")
+        categoria = input("\nIngrese categoria a consultar: ")
 
         unidades_categoria(herramientas, bodega, categoria)
 
@@ -242,14 +241,14 @@ while programaActivo == True:
 
             try:
 
-                precioMinimo = int(input("\nIngrese precio mínimo: "))
+                precioMinimo = int(input("\nIngrese precio minimo: "))
 
-                precioMaximo = int(input("Ingrese precio máximo: "))
+                precioMaximo = int(input("Ingrese precio maximo: "))
 
                 if precioMinimo >= 0 and precioMaximo >= 0 and precioMinimo <= precioMaximo:
                     preciosValidos = True
                 else:
-                    print("El precio mínimo debe ser mayor o igual a cero y menor o igual al precio máximo")
+                    print("El precio minimo debe ser mayor o igual a cero y menor o igual al precio maximo")
 
             except ValueError:
 
@@ -264,7 +263,7 @@ while programaActivo == True:
 
         while continuarActualizacion == "s":
 
-            codigo = input("\nIngrese código de la herramienta: ").strip().upper()
+            codigo = input("\nIngrese codigo de la herramienta: ").strip().upper()
 
             precioValido = False
 
@@ -277,7 +276,7 @@ while programaActivo == True:
                     if validar_precio(nuevoPrecio) == True:
                         precioValido = True
                     else:
-                        print("El precio debe ser un número entero mayor que cero")
+                        print("El precio debe ser un numero entero mayor que cero")
 
                 except ValueError:
 
@@ -288,7 +287,7 @@ while programaActivo == True:
             if resultadoActualizacion == True:
                 print("Precio actualizado")
             else:
-                print("El código no existe")
+                print("El codigo no existe")
 
             respuestaActualizacion = input("\n¿Desea actualizar otro precio (s/n)?: ").strip().lower()
 
@@ -305,36 +304,36 @@ while programaActivo == True:
 
         registroValido = True
 
-        codigo = input("\nIngrese código: ").strip().upper()
+        codigo = input("\nIngrese codigo: ").strip().upper()
         nombre = input("Ingrese nombre: ").strip()
-        categoria = input("Ingrese categoría: ").strip()
-        subcategoria = input("Ingrese subcategoría: ").strip()
+        categoria = input("Ingrese categoria: ").strip()
+        subcategoria = input("Ingrese subcategoria: ").strip()
         marca = input("Ingrese marca: ").strip()
-        paisOrigen = input("Ingrese país de origen: ").strip()
-        esElectrica = input("¿Es eléctrica? (s/n): ").strip().lower()
+        paisOrigen = input("Ingrese pais de origen: ").strip()
+        esElectrica = input("¿Es electrica? (s/n): ").strip().lower()
 
         if validar_codigo(codigo) == False:
-            print("El código no puede estar vacío")
+            print("El codigo no puede estar vacio")
             registroValido = False
 
         if validar_nombre(nombre) == False:
-            print("El nombre no puede estar vacío")
+            print("El nombre no puede estar vacio")
             registroValido = False
 
         if validar_categoria(categoria) == False:
-            print("La categoría no puede estar vacía")
+            print("La categoria no puede estar vacia")
             registroValido = False
 
         if validar_subcategoria(subcategoria) == False:
-            print("La subcategoría no puede estar vacía")
+            print("La subcategoria no puede estar vacia")
             registroValido = False
 
         if validar_marca(marca) == False:
-            print("La marca no puede estar vacía")
+            print("La marca no puede estar vacia")
             registroValido = False
 
         if validar_pais_origen(paisOrigen) == False:
-            print("El país de origen no puede estar vacío")
+            print("El pais de origen no puede estar vacio")
             registroValido = False
 
         if validar_es_electrica(esElectrica) == False:
@@ -351,7 +350,7 @@ while programaActivo == True:
             if validar_precio(precio) == True:
                 precioValido = True
             else:
-                print("El precio debe ser un número entero mayor que cero")
+                print("El precio debe ser un numero entero mayor que cero")
                 registroValido = False
 
         except ValueError:
@@ -401,12 +400,12 @@ while programaActivo == True:
             if resultadoAgregar == True:
                 print("Herramienta agregada")
             else:
-                print("El código ya existe")
+                print("El codigo ya existe")
 
 
     elif opcion == 5:
 
-        codigo = input("\nIngrese código de la herramienta: ").strip().upper()
+        codigo = input("\nIngrese codigo de la herramienta: ").strip().upper()
 
         resultadoEliminar = eliminar_herramienta(
             herramientas,
@@ -417,7 +416,7 @@ while programaActivo == True:
         if resultadoEliminar == True:
             print("Herramienta eliminada")
         else:
-            print("El código no existe")
+            print("El codigo no existe")
 
 
     elif opcion == 6:
